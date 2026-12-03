@@ -23,6 +23,7 @@ every zine sits on a named shelf, numbered within it. the cover footer reads `<c
 | true-ish tales of the internet | a protocol or standard told as a character's journey | the little packet, from the very beginning |
 | tales of software gone sideways | a classic tale retold as an engineering cautionary tale | frankenstein ships it, the tuesday ghost |
 | once upon a model | an old fable retold for the age of ai | genie, golem, mirror, library |
+| spirits of the hollow | one valley where old things have spirits (tsukumogami); each zine is an old thing that's treated badly, then seen as a someone | the twelfth cronling, the thing in the millpond, the lantern road, old uptime |
 
 ask which shelf if it isn't obvious. a new collection is fine if nothing fits. field guides don't follow the story shape below; they have their own format (see the end of this file).
 
@@ -90,8 +91,12 @@ who owns what. a motif belongs to one zine; nobody else uses it, in the text or 
 | the tuesday ghost | holmes, watson and lestrade, moriarty, fog, tea (and tacos), the ghost, the key register, keys that expire "like milk", payroll |
 | wild bugs | the moth in the logbook, the rubber duck |
 | wild errors | the teapot, the migrating bird, the hairy cryptid and its crossing sign |
+| the twelfth cronling | the noodle shop and the cook's kid, the hundred-year-old wall clock, cronlings, the twelfth bowl, painted-shut doors and bells |
+| the thing in the millpond | repo town, the mill wheel and the miller, the new kid, the millpond thing, the umbrella spirit, the ducks, the water carp, "just for now" |
+| the lantern road | the longwalk and its paper lanterns, letters, the lighthouse keeper and his boat, the "road is full" sign (shares the birthday with from the very beginning, on purpose) |
+| old uptime | the mapmaker and her too-big boots, the river, old uptime the tortoise, the fence and the council, the light counter |
 
-the field guides share their format (latin names, habitat, catch difficulty, the sightings checklist); that's the collection's, not a motif.
+the field guides share their format (latin names, habitat, catch difficulty, the sightings checklist); that's the collection's, not a motif. spirits of the hollow shares its own: the refrain on p2, one wordless page, the "from the mapmaker's notebook" back page, and the mapmaker's cameo by the credit (boot prints in her own zine). the hollow's world (the valley, the river, cronlings, the mapmaker) belongs to the whole shelf.
 
 settled clashes (TODO.md, section 2): the golem no longer says "very helpful" or "wasn't wicked"; frankenstein's rewrite dropped "isn't evil" entirely, so nobody uses it; the library's girl looks for her uncle's map to the best fishing spot instead of her grandmother's bread recipe.
 

@@ -53,6 +53,10 @@ start only after the 8-page beat sheet is agreed with jerry (pocket-zine-story).
   | tuesday ghost | tan `#c98c5a` |
   | wild bugs | gold `#f2a93b` |
   | wild errors | coral `#e4572e` |
+  | twelfth cronling | dusty rose `#d78e8d` |
+  | millpond | sea-glass teal `#57b6b6` |
+  | lantern road | lantern amber `#c99b65` |
+  | old uptime | moss `#92b074` |
 
   pick something distinct for a new zine, but a shared color within a collection is fine.
 - **every drawing must read without its caption.** draw whole, recognizable things. a lone cat paw read as a three-eyed face; a whole cat on its back legs pawing the switch read instantly.
