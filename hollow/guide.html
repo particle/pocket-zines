@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A reading guide to spirits of the hollow: the world its tales share, and the Japanese storytelling ideas behind how each one is told. No spoilers.">
+<meta property="og:title" content="A reading guide · Spirits of the Hollow">
+<meta property="og:description" content="The world the tales share, and how each one is told. No spoilers.">
+<meta property="og:image" content="https://particle.github.io/pocket-zines/covers/old-uptime.png">
+<title>A reading guide · Spirits of the Hollow · Pocket Zines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap">
+<style>
+/* same night as hollow/index.html, set for reading */
+:root {
+  --night: #1a1f2a;
+  --night-2: #232a37;
+  --ink: #ece6d8;
+  --muted: #b9b1a1;
+  --lantern: #e8b46a;
+  --lantern-soft: rgba(232,180,106,.16);
+  --focus: #ffd58a;
+  --display: 'Gochi Hand', 'Comic Neue', 'Segoe Print', cursive;
+  --body: 'Patrick Hand', 'Segoe Print', 'Trebuchet MS', sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--night); }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--body); font-size: 20px; line-height: 1.45;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(232,180,106,.10), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% 110%, var(--night-2), transparent 70%),
+    var(--night);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 56px;
+  overflow-x: hidden;
+}
+.fog { position: fixed; pointer-events: none; z-index: 0; filter: blur(28px); opacity: .5; }
+.fog.l { left: -140px; top: 18vh; width: 300px; height: 70vh; background: radial-gradient(closest-side, rgba(220,226,236,.22), transparent); }
+.fog.r { right: -160px; top: 4vh; width: 320px; height: 60vh; background: radial-gradient(closest-side, rgba(220,226,236,.18), transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .fog.l { animation: drift 38s ease-in-out infinite alternate; }
+  .fog.r { animation: drift 46s ease-in-out infinite alternate-reverse; }
+}
+@keyframes drift { from { transform: translateY(-14px); } to { transform: translateY(18px); } }
+
+.wrap { position: relative; z-index: 1; max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; }
+a { color: var(--lantern); }
+a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.back { font-size: 17px; text-decoration: none; }
+.back:hover { text-decoration: underline; }
+header { display: flex; flex-direction: column; gap: 14px; }
+p { margin: 0; text-wrap: pretty; }
+h1 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(44px, 7.5vw, 72px); line-height: 0.95; text-wrap: balance; }
+h1 .glow { color: var(--lantern); text-shadow: 0 0 18px rgba(232,180,106,.35); }
+h1 small { display: block; font-size: .5em; color: var(--muted); margin-top: 8px; }
+.lede { color: var(--muted); }
+h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 38px; line-height: 1; text-wrap: balance; }
+section { display: flex; flex-direction: column; gap: 16px; }
+.idea { display: flex; flex-direction: column; gap: 6px; }
+.idea h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 27px; line-height: 1.1; color: var(--lantern); text-wrap: balance; }
+.idea h3 .gloss { color: var(--muted); font-size: .75em; }
+.idea h3 [lang="ja"] { font-family: system-ui, sans-serif; font-size: .72em; color: var(--ink); }
+.refrain { font-size: 22px; font-style: italic; padding: 12px 18px; border-left: 3px solid var(--lantern); background: var(--lantern-soft); border-radius: 0 8px 8px 0; }
+ol.beats { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 4px; }
+ol.beats b { font-weight: 400; color: var(--lantern); }
+.read-for { padding: 14px 18px; border: 2px dashed var(--lantern); border-radius: 8px; background: var(--lantern-soft); }
+.tales { display: flex; flex-direction: column; gap: 22px; }
+.tale { display: flex; flex-direction: column; gap: 4px; padding-left: 16px; border-left: 2px dashed rgba(185,177,161,.5); }
+.tale .series { font-size: 15px; color: var(--muted); letter-spacing: .02em; }
+.tale h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1.05; }
+.tale .idea-line b { font-weight: 400; color: var(--lantern); }
+.tale .after { font-size: 16px; color: var(--muted); }
+footer { position: relative; z-index: 1; max-width: 44rem; margin: 56px auto 0; display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 16px; border-top: 2px dashed rgba(185,177,161,.5); padding-top: 18px; }
+@media (max-width: 420px) { body { font-size: 18px; } h2 { font-size: 32px; } }
+</style>
+</head>
+<body>
+<div class="fog l" aria-hidden="true"></div>
+<div class="fog r" aria-hidden="true"></div>
+<main class="wrap">
+  <header>
+    <a class="back" href="./">← back to the hollow</a>
+    <h1>spirits of the&nbsp;<span class="glow">hollow</span><small>a reading&nbsp;guide</small></h1>
+    <p class="lede">the storytelling ideas behind these tales: the world they share, and the way each one is told. no plots are given away, so read it before or&nbsp;after.</p>
+  </header>
+
+  <section aria-labelledby="world-h">
+    <h2 id="world-h">the&nbsp;world</h2>
+    <p>the hollow is a valley with one rule. every zine says it on page&nbsp;2:</p>
+    <p class="refrain">in the hollow, old things have spirits. how you treat them decides which&nbsp;kind.</p>
+    <p>the rule comes straight from japanese folk&nbsp;belief.</p>
+
+    <div class="idea">
+      <h3>tsukumogami <span lang="ja">付喪神</span> <span class="gloss">· tool&nbsp;spirits</span></h3>
+      <p>a household thing that lasts about a hundred years gains a soul. in the old tale <i>tsukumogami-ki</i>, tools thrown out just short of their hundredth year wake up resentful and take revenge. the hollow keeps both halves: old things are someones, not just things, and a neglected spirit sulks while a thanked one helps. in every tale, look for something that has quietly done its job for about a hundred&nbsp;years.</p>
+    </div>
+
+    <div class="idea">
+      <h3>yōkai <span lang="ja">妖怪</span> and obake <span lang="ja">お化け</span> <span class="gloss">· strange things, things that&nbsp;change</span></h3>
+      <p>the broad folk words for spirits and haunted things. some of the best known are everyday objects: <i>kasa-obake</i>, an old paper umbrella with one eye and one hopping leg, and <i>chōchin-obake</i>, an old paper lantern that opens into a face. the hollow’s spirits are drawn that way: ordinary things with just enough of a face to look back at&nbsp;you.</p>
+    </div>
+
+    <div class="idea">
+      <h3>hyakki yagyō <span lang="ja">百鬼夜行</span> <span class="gloss">· the night parade of a hundred&nbsp;demons</span></h3>
+      <p>in the legend, spirits march through the streets on certain nights. scroll painters turned it into a procession of transformed pots, instruments and tools. the hollow’s nights carry an echo of it: things move at midnight while the village&nbsp;sleeps.</p>
+    </div>
+
+    <div class="idea">
+      <h3>mottainai <span lang="ja">もったいない</span> <span class="gloss">· the regret of&nbsp;waste</span></h3>
+      <p>the everyday feeling of throwing away something that still has value. the zines never name it, but it sits underneath tsukumogami, and underneath every tale&nbsp;here.</p>
+    </div>
+
+    <div class="idea">
+      <h3>one river</h3>
+      <p>a single river ties the valley together, and every place depends on something upstream that most people have forgotten. the hollow is a dependency graph you can walk through, which is why one tale’s trouble can turn up in another’s&nbsp;village.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="told-h">
+    <h2 id="told-h">how each zine is&nbsp;told</h2>
+    <p>every zine follows the same eight-page shape, built from two japanese ideas about how a story moves and where it&nbsp;pauses.</p>
+
+    <div class="idea">
+      <h3>kishōtenketsu <span lang="ja">起承転結</span> <span class="gloss">· the four-part&nbsp;story</span></h3>
+      <p>a structure from chinese poetry, used in japanese essays and four-panel manga. it has four&nbsp;beats:</p>
+      <ol class="beats">
+        <li><b>ki</b> <span lang="ja">起</span>, introduction: the place, the old thing, a small&nbsp;puzzle.</li>
+        <li><b>shō</b> <span lang="ja">承</span>, development: the puzzle grows as things get fuller, slower or&nbsp;quieter.</li>
+        <li><b>ten</b> <span lang="ja">転</span>, the turn: something is seen from a new&nbsp;angle.</li>
+        <li><b>ketsu</b> <span lang="ja">結</span>, conclusion: the turn is gathered back into&nbsp;meaning.</li>
+      </ol>
+      <p>it doesn’t need a conflict, and these tales have no villains: people are rushed or careless, never cruel. the turn isn’t a fight won. in every tale it’s the same moment, when someone realises an old thing is a someone. the fix only comes&nbsp;after.</p>
+      <p class="read-for">if you read for one thing, read for that&nbsp;turn.</p>
+    </div>
+
+    <div class="idea">
+      <h3>ma <span lang="ja">間</span> <span class="gloss">· meaningful empty&nbsp;space</span></h3>
+      <p>the pause that gives what’s around it its meaning: the silence in a conversation, the empty part of a painting, the still moment in a film. each zine has one page with no words, just a drawing and a page number, and it always carries the biggest moment. slow down there. the missing words are the&nbsp;point.</p>
+    </div>
+
+    <div class="idea">
+      <h3>the refrain</h3>
+      <p>page 2 always opens with the same two sentences. read the zines together and it becomes a chorus: each tale is one verse of the same&nbsp;song.</p>
+    </div>
+
+    <div class="idea">
+      <h3>the notebook</h3>
+      <p>page 8 isn’t a moral. it’s a page “from the mapmaker’s notebook”, kept by a young mapmaker cataloguing the hollow’s spirits: what the spirit is, how old, what it needed. then a question to take into your own day, a small callback joke, and the tale’s folk source. this is the <i>ketsu</i>. it only looks back, and never explains anything the story skipped: every cause has already happened on the&nbsp;page.</p>
+    </div>
+
+    <div class="idea">
+      <h3>folk roots</h3>
+      <p>each tale is told “after” a real folk or literary source, credited on its last page. old shapes, retold in a new&nbsp;valley.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="tone-h">
+    <h2 id="tone-h">two readings at&nbsp;once</h2>
+    <p>every tale is for all ages and works on two levels at the same moment. a kid reads a gentle folk tale about a frightened creature, a groaning pond or a tired procession. an engineer reads the same words as a story about a system, and catches the winks: a job that runs every midnight, a fix left in “just for now”, a line growing longer than anyone can&nbsp;see.</p>
+    <p>neither reading needs the other. the tale never stops to explain the engineering, and the engineering never bends the tale. if a kid asks what it’s about, the folk answer is true. if an engineer asks, so is&nbsp;theirs.</p>
+  </section>
+
+  <section aria-labelledby="tales-h">
+    <h2 id="tales-h">the&nbsp;tales</h2>
+    <p>each tale carries one engineering idea inside a folk shape. only the opening situations are here, so nothing is spoiled. new tales join this list as the hollow&nbsp;grows.</p>
+    <div class="tales">
+      <div class="tale">
+        <p class="series">no.&nbsp;1</p>
+        <h3>the twelfth&nbsp;cronling</h3>
+        <p>flour arrives at the noodle shop every midnight. lately one sack is missing, and nobody&nbsp;counted.</p>
+        <p class="idea-line"><b>silent failure and monitoring:</b> what works quietly also fails&nbsp;quietly.</p>
+        <p class="after">after the elves and the shoemaker, brothers grimm,&nbsp;1812</p>
+      </div>
+      <div class="tale">
+        <p class="series">no.&nbsp;2</p>
+        <h3>the thing in the&nbsp;millpond</h3>
+        <p>the mill wheel turns slower every year, and the millpond&nbsp;groans.</p>
+        <p class="idea-line"><b>technical debt:</b> quick fixes left “just for now” pile&nbsp;up.</p>
+        <p class="after">after the tsukumogami-ki, japanese folk&nbsp;tales</p>
+      </div>
+      <div class="tale">
+        <p class="series">no.&nbsp;3</p>
+        <h3>the lantern&nbsp;road</h3>
+        <p>a procession of old lanterns carries every letter to the far shore, and is very proud of never dropping&nbsp;one.</p>
+        <p class="idea-line"><b>queues and backpressure:</b> a line is only as fast as what’s at its&nbsp;end.</p>
+        <p class="after">after the night parade of a hundred spirits, japanese folk&nbsp;tales</p>
+      </div>
+      <div class="tale">
+        <p class="series">no.&nbsp;4</p>
+        <h3>old&nbsp;uptime</h3>
+        <p>the council wants to tear down an old fence nobody remembers&nbsp;building.</p>
+        <p class="idea-line"><b>chesterton’s fence:</b> find out why something is there before you take it&nbsp;away.</p>
+        <p class="after">after g.k. chesterton,&nbsp;1929</p>
+      </div>
+    </div>
+    <p><a href="./">← back to the hollow, to print&nbsp;them</a></p>
+  </section>
+</main>
+<footer>
+  <p>after the brothers grimm, the tsukumogami-ki, japanese folk tales and g.k. chesterton · words and doodles by jerry&nbsp;gay</p>
+</footer>
+</body>
+</html>
