@@ -1,4 +1,4 @@
-"""Rebuild the one "pocket zines" Design canvas from sources/ and index.html.
+"""Rebuild the one "pocket zines" Design canvas from sources/, index.html and hollow/index.html.
 
 usage: python3 build_canvas.py OUT_DIR
 writes OUT_DIR/project/<name>.dc.html for every zine on the site (shelf order;
@@ -15,17 +15,30 @@ if out.exists():
     shutil.rmtree(out)
 out.mkdir(parents=True)
 
+from html import unescape as _unescape
+
+def unescape(t):
+    return _unescape(t).replace('\xa0', ' ')  # the site binds last words with no-break spaces
+
+def cards(sec):
+    zines = []
+    for art in re.findall(r'<article class="zine">.*?</article>', sec, re.S):
+        name = re.search(r'href="(?:\.\./)?pdfs/([^"]+)\.pdf"', art).group(1)
+        series = unescape(re.search(r'<p class="series">(.*?)</p>', art).group(1))
+        h3 = unescape(re.search(r'<h3>(.*?)</h3>', art).group(1))
+        zines.append((name, series.split('·')[-1].strip(), h3))
+    return zines
+
 html = (ROOT / 'index.html').read_text()
 shelves = []
 for sec in re.findall(r'<section class="shelf".*?</section>', html, re.S):
-    title = re.search(r'<h2[^>]*>(.*?)</h2>', sec).group(1)
-    zines = []
-    for art in re.findall(r'<article class="zine">.*?</article>', sec, re.S):
-        name = re.search(r'href="pdfs/([^"]+)\.pdf"', art).group(1)
-        series = re.search(r'<p class="series">(.*?)</p>', art).group(1)
-        h3 = re.search(r'<h3>(.*?)</h3>', art).group(1)
-        zines.append((name, series.split('·')[-1].strip(), h3))
-    shelves.append((title, zines))
+    title = unescape(re.search(r'<h2[^>]*>(.*?)</h2>', sec).group(1))
+    shelves.append((title, cards(sec)))
+# the hollow lives on its own page (hollow/index.html); its sheets are the fronts,
+# and the maps on their backs are in sources/hollow-map/.
+hollow = ROOT / 'hollow' / 'index.html'
+if hollow.exists():
+    shelves.append(('spirits of the hollow (fronts; the map prints on the back)', cards(hollow.read_text())))
 
 W, H, GAP, ROW = 1056, 816, 80, 816 + 120 + 300
 boards, order, notes = {}, [], {}
