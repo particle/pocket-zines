@@ -2,8 +2,8 @@
 
 usage:  python3 scripts/build-backroom.py
 
-reads the shelves and cards in index.html (so only zines that are on the public site
-show up, in the same order), pulls the 8 pages out of each sheet in sources/, and writes
+reads the shelves and cards in index.html, plus the hollow's page (hollow/index.html),
+so only zines that are on the public site show up, in the same order;, pulls the 8 pages out of each sheet in sources/, and writes
 backroom/index.html (the catalog) and backroom/<name>.html (one reader per zine).
 
 nothing on the public site links here, and every page carries a noindex tag. the repo is
@@ -33,6 +33,25 @@ def shelves():
             shelf['zines'].append({
                 'name': pdf,
                 'cover': re.search(r'<img class="cover" src="([^"]+)"', a).group(1),
+                'alt': re.search(r'alt="([^"]*)"', a).group(1),
+                'series': re.search(r'<p class="series">(.*?)</p>', a, re.S).group(1).strip(),
+                'title': re.search(r'<h3>(.*?)</h3>', a, re.S).group(1).strip(),
+                'blurb': re.search(r'<p class="blurb">(.*?)</p>', a, re.S).group(1).strip(),
+            })
+        out.append(shelf)
+    # the hollow has its own page (hollow/index.html), reached through the little door on the main page;
+    # its four zines still belong in the reading room, as one more shelf.
+    hollow = ROOT / 'hollow' / 'index.html'
+    if hollow.exists():
+        h = hollow.read_text()
+        shelf = {'name': 'spirits of the hollow',
+                 'note': re.search(r'<p class="refrain">(.*?)</p>', h, re.S).group(1).strip(),
+                 'zines': []}
+        for a in re.finditer(r'<article class="zine">(.*?)</article>', h, re.S):
+            a = a.group(1)
+            shelf['zines'].append({
+                'name': re.search(r'href="\.\./pdfs/([^"]+)\.pdf"', a).group(1),
+                'cover': re.search(r'<img class="cover" src="\.\./([^"]+)"', a).group(1),
                 'alt': re.search(r'alt="([^"]*)"', a).group(1),
                 'series': re.search(r'<p class="series">(.*?)</p>', a, re.S).group(1).strip(),
                 'title': re.search(r'<h3>(.*?)</h3>', a, re.S).group(1).strip(),

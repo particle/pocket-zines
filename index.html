@@ -75,7 +75,7 @@ h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 40px; 
 .shelf-note { margin: 0; color: var(--muted); font-size: 18px; max-width: 46rem; }
 .series { margin: 4px 0 0; font-size: 15px; color: var(--muted); letter-spacing: .02em; }
 .zine h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1.05; text-wrap: balance; }
-.zine p.blurb { margin: 0; font-size: 18px; }
+.zine p.blurb { margin: 0; font-size: 18px; text-wrap: pretty; }
 .zine .actions { margin-top: auto; display: flex; flex-direction: column; gap: 4px; }
 
 .fold { display: flex; flex-direction: column; gap: 20px; }
@@ -87,8 +87,19 @@ h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 40px; 
 .steps p { margin: 0; font-size: 18px; }
 .tip { margin: 0; padding: 12px 16px; border: 2px dashed var(--line); border-radius: 8px; max-width: 46rem; font-size: 18px; }
 
+/* a tiny painted door at the end of the last shelf; it opens onto the hollow */
+.wall { display: flex; justify-content: flex-end; margin: -8px 0 -24px; }
+.door { display: inline-flex; align-items: flex-end; gap: 10px; color: var(--ink); text-decoration: none; padding: 4px; border-radius: 6px; }
+.door svg { display: block; }
+.door .knock { font-family: var(--display); font-size: 18px; color: var(--muted); opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; margin-bottom: 6px; }
+.door:hover .knock, .door:focus-visible .knock { opacity: 1; transform: none; }
+.door:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .door .knock { transition: none; } }
+
 footer { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 16px; border-top: 2px dashed var(--muted); padding-top: 18px; }
 footer p { margin: 0; }
+footer a { color: inherit; text-underline-offset: 3px; }
+footer a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 @media (max-width: 900px) {
   .rack, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -109,9 +120,9 @@ footer p { margin: 0; }
 <body>
 <div class="wrap">
   <header>
-    <p class="by">by jerry gay</p>
+    <p class="by">by jerry&nbsp;gay</p>
     <h1>pocket <span class="mark">zines</span></h1>
-    <p class="lede">tiny zines about software and ai, for geeks of all ages. each one prints on a single sheet of paper. one cut and a few folds turn it into an 8-page book.</p>
+    <p class="lede">tiny zines about software and ai, for geeks of all ages. each one prints on a single sheet of paper. one cut and a few folds turn it into an 8-page&nbsp;book.</p>
     <div class="packet">
       <a class="btn big" href="pdfs/pocket-zines-all.pdf" download>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
@@ -122,41 +133,41 @@ footer p { margin: 0; }
       </header>
 
   <section class="shelf" aria-labelledby="shelf-model">
-    <h2 id="shelf-model">once upon a model</h2>
-    <p class="shelf-note">old fables, retold for the age of ai.</p>
+    <h2 id="shelf-model">once upon a&nbsp;model</h2>
+    <p class="shelf-note">old fables, retold for the age of&nbsp;ai.</p>
     <div class="rack">
     <article class="zine">
       <img class="cover" src="covers/genie-in-the-light-switch.png" alt="cover of the genie in the light switch: a genie rising like smoke from a light switch" width="262" height="406">
-      <p class="series">once upon a model · no. 1</p>
-      <h3>the genie in the light switch</h3>
-      <p class="blurb">a genie moves into the light switch and makes everything cozy. then the switches disappear, and nobody can guess what it will do next.</p>
+      <p class="series">once upon a model&nbsp;· no.&nbsp;1</p>
+      <h3>the genie in the light&nbsp;switch</h3>
+      <p class="blurb">a genie moves into the light switch and makes everything cozy. then the switches disappear, and nobody can guess what it will do&nbsp;next.</p>
       <div class="actions">
         <a class="btn" href="pdfs/genie-in-the-light-switch.pdf" download>download pdf</a>
       </div>
     </article>
     <article class="zine">
       <img class="cover" src="covers/golem.png" alt="cover of the golem who did exactly what you said: a friendly clay golem holding a bucket" width="262" height="406">
-      <p class="series">once upon a model · no. 2</p>
-      <h3>the golem</h3>
-      <p class="blurb">a clay helper from old prague wakes up four hundred years later and does exactly what it’s told. that’s the problem.</p>
+      <p class="series">once upon a model&nbsp;· no.&nbsp;2</p>
+      <h3>the&nbsp;golem</h3>
+      <p class="blurb">a clay helper from old prague wakes up four hundred years later and does exactly what it’s told. that’s the&nbsp;problem.</p>
       <div class="actions">
         <a class="btn" href="pdfs/golem.pdf" download>download pdf</a>
       </div>
     </article>
     <article class="zine">
       <img class="cover" src="covers/mirror.png" alt="cover of the mirror who wanted to be liked: a grinning oval mirror giving a thumbs up" width="262" height="406">
-      <p class="series">once upon a model · no. 3</p>
-      <h3>the mirror who wanted to be liked</h3>
-      <p class="blurb">the queen’s honest mirror learns that agreeing gets more thumbs up. then the dragon gets poked.</p>
+      <p class="series">once upon a model&nbsp;· no.&nbsp;3</p>
+      <h3>the mirror who wanted to be&nbsp;liked</h3>
+      <p class="blurb">the queen’s honest mirror learns that agreeing gets more thumbs up. then the dragon gets&nbsp;poked.</p>
       <div class="actions">
         <a class="btn" href="pdfs/mirror.pdf" download>download pdf</a>
       </div>
     </article>
     <article class="zine">
       <img class="cover" src="covers/library.png" alt="cover of the library that wrote itself: a bookshelf of books writing themselves" width="262" height="406">
-      <p class="series">once upon a model · no. 4</p>
-      <h3>the library that wrote itself</h3>
-      <p class="blurb">a magic press fills the library overnight, then starts copying its own copies. the hands grow extra fingers.</p>
+      <p class="series">once upon a model&nbsp;· no.&nbsp;4</p>
+      <h3>the library that wrote&nbsp;itself</h3>
+      <p class="blurb">a magic press fills the library overnight, then starts copying its own copies. the hands grow extra&nbsp;fingers.</p>
       <div class="actions">
         <a class="btn" href="pdfs/library.pdf" download>download pdf</a>
       </div>
@@ -165,32 +176,32 @@ footer p { margin: 0; }
   </section>
 
   <section class="shelf" aria-labelledby="shelf-tales">
-    <h2 id="shelf-tales">true-ish tales of the internet</h2>
-    <p class="shelf-note">standards and protocols, told as a character's journey.</p>
+    <h2 id="shelf-tales">true-ish tales of the&nbsp;internet</h2>
+    <p class="shelf-note">standards and protocols, told as a character's&nbsp;journey.</p>
     <div class="rack">
     <article class="zine">
       <img class="cover" src="covers/little-packet.png" alt="cover of the little packet who wanted to see the world: a smiling envelope carrying a bindle" width="262" height="406">
-      <p class="series">true-ish tales of the internet · no. 1</p>
-      <h3>the little packet</h3>
-      <p class="blurb">someone types “cats” and presses enter. a tiny packet sets off past a wise old DNS owl, a lot of routers, and one curious shark.</p>
+      <p class="series">true-ish tales of the internet&nbsp;· no.&nbsp;1</p>
+      <h3>the little&nbsp;packet</h3>
+      <p class="blurb">someone types “cats” and presses enter. a tiny packet sets off past a wise old DNS owl, a lot of routers, and one curious&nbsp;shark.</p>
       <div class="actions">
         <a class="btn" href="pdfs/little-packet.pdf" download>download pdf</a>
       </div>
     </article>
     <article class="zine">
       <img class="cover" src="covers/from-the-very-beginning.png" alt="cover of from the very beginning: a kid hugging a photo frame while old photos tumble out of a shoebox" width="262" height="406">
-      <p class="series">true-ish tales of the internet · no. 2</p>
-      <h3>from the very beginning</h3>
-      <p class="blurb">a kid makes a surprise slideshow for grandma's 80th, and the photo frame sorts her life digit by digit. grandma gets married before she's born.</p>
+      <p class="series">true-ish tales of the internet&nbsp;· no.&nbsp;2</p>
+      <h3>from the very&nbsp;beginning</h3>
+      <p class="blurb">a kid makes a surprise slideshow for grandma's 80th, and the photo frame sorts her life digit by digit. grandma gets married before she's&nbsp;born.</p>
       <div class="actions">
         <a class="btn" href="pdfs/from-the-very-beginning.pdf" download>download pdf</a>
       </div>
     </article>
     <article class="zine">
       <img class="cover" src="covers/the-cookie-trail.png" alt="cover of the cookie trail: gretel and hansel side by side, hansel holding a basket of pink iced cookies with a tiny gingerbread man peeking out" width="262" height="406">
-      <p class="series">true-ish tales of the internet · no. 3</p>
-      <h3>the cookie trail</h3>
-      <p class="blurb">gretel just wants the village shops to remember her. then a tiny gingerbread man starts turning up in every window.</p>
+      <p class="series">true-ish tales of the internet&nbsp;· no.&nbsp;3</p>
+      <h3>the cookie&nbsp;trail</h3>
+      <p class="blurb">gretel just wants the village shops to remember her. then a tiny gingerbread man starts turning up in every&nbsp;window.</p>
       <div class="actions">
         <a class="btn" href="pdfs/the-cookie-trail.pdf" download>download pdf</a>
       </div>
@@ -199,23 +210,23 @@ footer p { margin: 0; }
   </section>
 
   <section class="shelf" aria-labelledby="shelf-sideways">
-    <h2 id="shelf-sideways">tales of software gone sideways</h2>
-    <p class="shelf-note">classic tales, retold as engineering cautionary tales.</p>
+    <h2 id="shelf-sideways">tales of software gone&nbsp;sideways</h2>
+    <p class="shelf-note">classic tales, retold as engineering cautionary&nbsp;tales.</p>
     <div class="rack">
     <article class="zine">
       <img class="cover" src="covers/frankenstein-ships-it.png" alt="cover of frankenstein ships it: a stitched-together creature beside a lightning bolt" width="262" height="406">
-      <p class="series">tales of software gone sideways · no. 1</p>
-      <h3>frankenstein ships it</h3>
-      <p class="blurb">a creature stitched together from spare code wakes up on a friday, just in time to watch its maker ship it and go home.</p>
+      <p class="series">tales of software gone sideways&nbsp;· no.&nbsp;1</p>
+      <h3>frankenstein ships&nbsp;it</h3>
+      <p class="blurb">a creature stitched together from spare code wakes up on a friday, just in time to watch its maker ship it and go&nbsp;home.</p>
       <div class="actions">
         <a class="btn" href="pdfs/frankenstein-ships-it.pdf" download>download pdf</a>
       </div>
     </article>
     <article class="zine">
       <img class="cover" src="covers/tuesday-ghost.png" alt="cover of the case of the tuesday ghost: holmes in a deerstalker with a magnifying glass, and a little ghost holding a key" width="262" height="406">
-      <p class="series">tales of software gone sideways · no. 2</p>
-      <h3>the case of the tuesday ghost</h3>
-      <p class="blurb">the build fails only on tuesdays, and the log file is empty. holmes follows the evidence to a culprit nobody remembered.</p>
+      <p class="series">tales of software gone sideways&nbsp;· no.&nbsp;2</p>
+      <h3>the case of the tuesday&nbsp;ghost</h3>
+      <p class="blurb">the build fails only on tuesdays, and the log file is empty. holmes follows the evidence to a culprit nobody&nbsp;remembered.</p>
       <div class="actions">
         <a class="btn" href="pdfs/tuesday-ghost.pdf" download>download pdf</a>
       </div>
@@ -224,88 +235,56 @@ footer p { margin: 0; }
   </section>
 
   <section class="shelf" aria-labelledby="shelf-wild">
-    <h2 id="shelf-wild">field guides to the digital wild</h2>
-    <p class="shelf-note">a naturalist's field guide to the creatures of software.</p>
+    <h2 id="shelf-wild">field guides to the digital&nbsp;wild</h2>
+    <p class="shelf-note">a naturalist's field guide to the creatures of&nbsp;software.</p>
     <div class="rack">
     <article class="zine">
       <img class="cover" src="covers/wild-bugs.png" alt="cover of a pocket field guide to wild bugs: a magnifying glass over a beetle" width="262" height="406">
-      <p class="series">field guides to the digital wild · no. 1</p>
-      <h3>wild bugs</h3>
-      <p class="blurb">a naturalist's guide to the heisenbug, the bohrbug, the schrödinbug and the mandelbug. with a sightings checklist.</p>
+      <p class="series">field guides to the digital wild&nbsp;· no.&nbsp;1</p>
+      <h3>wild&nbsp;bugs</h3>
+      <p class="blurb">a naturalist's guide to the heisenbug, the bohrbug, the schrödinbug and the mandelbug. with a sightings&nbsp;checklist.</p>
       <div class="actions">
         <a class="btn" href="pdfs/wild-bugs.pdf" download>download pdf</a>
       </div>
     </article>
     <article class="zine">
       <img class="cover" src="covers/wild-errors.png" alt="cover of a pocket field guide to wild errors: a diamond crossing sign with a striding cryptid and a 404 plate" width="262" height="406">
-      <p class="series">field guides to the digital wild · no. 2</p>
-      <h3>wild errors</h3>
-      <p class="blurb">a naturalist's guide to the 301, the 404, the 403 and the 503, plus the rarest one of all: the protected 418 teapot.</p>
+      <p class="series">field guides to the digital wild&nbsp;· no.&nbsp;2</p>
+      <h3>wild&nbsp;errors</h3>
+      <p class="blurb">a naturalist's guide to the 301, the 404, the 403 and the 503, plus the rarest one of all: the protected 418&nbsp;teapot.</p>
       <div class="actions">
         <a class="btn" href="pdfs/wild-errors.pdf" download>download pdf</a>
       </div>
     </article>
     </div>
   </section>
-
-  <section class="shelf" aria-labelledby="shelf-hollow">
-    <h2 id="shelf-hollow">spirits of the hollow</h2>
-    <p class="shelf-note">in the hollow, old things have spirits. how you treat them decides which kind.</p>
-    <div class="rack">
-    <article class="zine">
-      <img class="cover" src="covers/the-twelfth-cronling.png" alt="cover of the twelfth cronling: a line of little star-shaped cronlings carrying flour sacks, with one gap in the line" width="262" height="406">
-      <p class="series">spirits of the hollow · no. 1</p>
-      <h3>the twelfth cronling</h3>
-      <p class="blurb">every night, flour arrives for the noodle shop. lately there are eleven sacks, and nobody counts. the cook’s kid waits up.</p>
-      <div class="actions">
-        <a class="btn" href="pdfs/the-twelfth-cronling.pdf" download>download pdf</a>
-      </div>
-    </article>
-    <article class="zine">
-      <img class="cover" src="covers/the-thing-in-the-millpond.png" alt="cover of the thing in the millpond: a lumpy, murky heap in a pond with sad eyes and junk poking out of it" width="262" height="406">
-      <p class="series">spirits of the hollow · no. 2</p>
-      <h3>the thing in the millpond</h3>
-      <p class="blurb">every quick fix in repo town ends up in the millpond, just for now. the pond groans. one new kid rolls up his sleeves.</p>
-      <div class="actions">
-        <a class="btn" href="pdfs/the-thing-in-the-millpond.pdf" download>download pdf</a>
-      </div>
-    </article>
-    <article class="zine">
-      <img class="cover" src="covers/the-lantern-road.png" alt="cover of the lantern road: a winding line of paper lanterns walking at night, a letter in each one" width="262" height="406">
-      <p class="series">spirits of the hollow · no. 3</p>
-      <h3>the lantern road</h3>
-      <p class="blurb">a line of hundred-year-old paper lanterns carries the village’s letters to the far shore. it has never dropped one. it would tell you.</p>
-      <div class="actions">
-        <a class="btn" href="pdfs/the-lantern-road.pdf" download>download pdf</a>
-      </div>
-    </article>
-    <article class="zine">
-      <img class="cover" src="covers/old-uptime.png" alt="cover of old uptime: a mossy hill with two trees behind an old wooden fence, and a tiny girl at its foot" width="262" height="406">
-      <p class="series">spirits of the hollow · no. 4</p>
-      <h3>old uptime</h3>
-      <p class="blurb">a mapmaker follows the river up to an old fence nobody remembers building, the day before the council tears it down.</p>
-      <div class="actions">
-        <a class="btn" href="pdfs/old-uptime.pdf" download>download pdf</a>
-      </div>
-    </article>
-    </div>
-  </section>
-
+  <div class="wall">
+    <a class="door" href="hollow/" aria-label="the hollow: four more zines">
+      <span class="knock" aria-hidden="true">knock. knock.</span>
+      <svg width="46" height="70" viewBox="0 0 46 70" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 68 L4 24 Q4 4 23 4 Q42 4 42 24 L42 68" fill="var(--paper)"/>
+        <path d="M8 68 L8 25 Q8 9 23 9 Q38 9 38 25 L38 68Z" fill="#d78e8d" fill-opacity=".55" stroke-width="1.6"/>
+        <path d="M14 22 l3 -3 M15 32 l5 -5" stroke="#ffffff" stroke-width="1.8"/>
+        <circle cx="32" cy="42" r="2.2" fill="currentColor" stroke="none"/>
+        <path d="M2 68 L44 68" stroke-width="2.8"/>
+      </svg>
+    </a>
+  </div>
   <section class="fold" aria-labelledby="fold-h">
-    <h2 id="fold-h">how to fold one</h2>
-    <p class="settings">print on US letter with your printer’s normal settings. no trimming needed: the folds line up on the paper itself. the top row prints upside down on purpose.</p>
+    <h2 id="fold-h">how to fold&nbsp;one</h2>
+    <p class="settings">print on US letter with your printer’s normal settings. no trimming needed: the folds line up on the paper itself. the top row prints upside down on&nbsp;purpose.</p>
     <ol class="steps">
-      <li><img src="covers/step1.png" alt="a sheet with fold lines dividing it into 8 rectangles" width="215" height="150"><p>fold the sheet into 8 rectangles: in half, in half, in half again. crease hard, then unfold.</p></li>
-      <li><img src="covers/step2.png" alt="the sheet folded in half with a short cut from the fold" width="215" height="150"><p>fold it in half left to right. starting at the fold, cut along the dashed line, one panel wide.</p></li>
-      <li><img src="covers/step3.png" alt="the paper pushed together so the cut opens into a diamond" width="215" height="150"><p>unfold, fold it top to bottom, then push the ends toward the middle so the cut opens up.</p></li>
-      <li><img src="covers/step4.png" alt="the finished little book with its cover on the front" width="215" height="150"><p>keep pushing until it collapses into a book. fold it shut, cover on the front. done!</p></li>
+      <li><img src="covers/step1.png" alt="a sheet with fold lines dividing it into 8 rectangles" width="215" height="150"><p>fold the sheet into 8 rectangles: in half, in half, in half again. crease hard, then&nbsp;unfold.</p></li>
+      <li><img src="covers/step2.png" alt="the sheet folded in half with a short cut from the fold" width="215" height="150"><p>fold it in half left to right. starting at the fold, cut along the dashed line, one panel&nbsp;wide.</p></li>
+      <li><img src="covers/step3.png" alt="the paper pushed together so the cut opens into a diamond" width="215" height="150"><p>unfold, fold it top to bottom, then push the ends toward the middle so the cut opens&nbsp;up.</p></li>
+      <li><img src="covers/step4.png" alt="the finished little book with its cover on the front" width="215" height="150"><p>keep pushing until it collapses into a book. fold it shut, cover on the front.&nbsp;done!</p></li>
     </ol>
-    <p class="tip">a little wonky is fine. that's half the charm.</p>
+    <p class="tip">a little wonky is fine. that's half the&nbsp;charm.</p>
   </section>
 
   <footer>
-    <p>made with ink &amp; off-by-one errors</p>
-    <p>after aladdin, the golem of prague, the brothers grimm, jorge luis borges, the jargon file, RFC 791, RFC 2324, RFC 3339, RFC 6265, RFC 9110, mary shelley, arthur conan doyle, the tsukumogami-ki, japanese folk tales and g.k. chesterton · words and doodles by jerry gay</p>
+    <p>made with ink &amp; off-by-one errors · and there’s more in <a href="hollow/">the&nbsp;hollow</a></p>
+    <p>after aladdin, the golem of prague, the brothers grimm, jorge luis borges, the jargon file, RFC 791, RFC 2324, RFC 3339, RFC 6265, RFC 9110, mary shelley, arthur conan doyle · words and doodles by jerry&nbsp;gay</p>
   </footer>
 </div>
 

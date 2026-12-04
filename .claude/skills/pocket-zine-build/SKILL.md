@@ -82,6 +82,14 @@ python3 .claude/skills/pocket-zine-build/scripts/zine.py cover  sources/<name>.d
 
 then **look at `pages.png` yourself**: clipped text, collisions, drawings that don't read, anything off-model. a script pass is not a review.
 
+## spirits of the hollow: two-sided sheets
+
+the hollow's zines print on both sides: the story sheet on the front, a map of the hollow on the back (flip on the short edge). the maps live in `sources/hollow-map/map-N.html` (nos. 1–3 share the "what's there" map, no. 4 has her finished "who's there" map; only the "you are here" circle changes). the back cover of each hollow sheet has a small turned-up corner showing a sliver of the map: the hint to turn it over.
+
+- build the pdfs with `python3 .claude/skills/pocket-zine-build/scripts/hollow_pdfs.py`: it writes `pdfs/<name>.pdf` (2 pages each) and `pdfs/spirits-of-the-hollow.pdf` (all four). don't use plain `zine.py pdf` for these four, or the map is lost.
+- they are not on the main shelves and not in `pocket-zines-all.pdf` (that packet is single-sided). they live on their own page, `hollow/index.html`, reached by the tiny painted door at the end of the last shelf and the footer link. a new hollow zine gets a card there, not in `index.html`.
+- the reading room includes them: `scripts/build-backroom.py` reads `hollow/index.html` as one more shelf.
+
 ## review, then publish
 
 1. send jerry the pdf (and `pages.png`) for review. iterate. **publish nothing until he says the review is done.**

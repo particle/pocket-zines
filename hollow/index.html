@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Spirits of the hollow: four pocket zines from one valley, where old things have spirits. Print on both sides, cut, fold.">
+<meta property="og:title" content="Spirits of the Hollow · Pocket Zines">
+<meta property="og:description" content="In the hollow, old things have spirits. How you treat them decides which kind.">
+<meta property="og:image" content="https://particle.github.io/pocket-zines/covers/old-uptime.png">
+<title>Spirits of the Hollow · Pocket Zines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap">
+<style>
+/* the hollow at night: dark paper, lantern light on the zines, fog at the edges */
+:root {
+  --night: #1a1f2a;
+  --night-2: #232a37;
+  --ink: #ece6d8;
+  --muted: #b9b1a1;
+  --lantern: #e8b46a;
+  --lantern-soft: rgba(232,180,106,.16);
+  --paper: #fbf7ef;
+  --focus: #ffd58a;
+  --display: 'Gochi Hand', 'Comic Neue', 'Segoe Print', cursive;
+  --body: 'Patrick Hand', 'Segoe Print', 'Trebuchet MS', sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--night); }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--body); font-size: 19px; line-height: 1.4;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(232,180,106,.10), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% 110%, var(--night-2), transparent 70%),
+    var(--night);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 56px;
+  overflow-x: hidden;
+}
+/* fog banks along the edges; decoration only */
+.fog { position: fixed; pointer-events: none; z-index: 0; filter: blur(28px); opacity: .5; }
+.fog.l { left: -140px; top: 18vh; width: 300px; height: 70vh; background: radial-gradient(closest-side, rgba(220,226,236,.22), transparent); }
+.fog.r { right: -160px; top: 4vh; width: 320px; height: 60vh; background: radial-gradient(closest-side, rgba(220,226,236,.18), transparent); }
+.fog.b { left: 10vw; right: 10vw; bottom: -120px; height: 220px; background: radial-gradient(closest-side, rgba(220,226,236,.14), transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .fog.l { animation: drift 38s ease-in-out infinite alternate; }
+  .fog.r { animation: drift 46s ease-in-out infinite alternate-reverse; }
+}
+@keyframes drift { from { transform: translateY(-14px); } to { transform: translateY(18px); } }
+
+.wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px; }
+a { color: var(--lantern); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.back { font-size: 17px; text-decoration: none; }
+.back:hover { text-decoration: underline; }
+header { display: flex; flex-direction: column; gap: 14px; max-width: 46rem; }
+.by { margin: 0; color: var(--muted); font-size: 17px; }
+p { text-wrap: pretty; }
+h1 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(50px, 8.5vw, 88px); line-height: 0.95; text-wrap: balance; }
+h1 .glow { color: var(--lantern); text-shadow: 0 0 18px rgba(232,180,106,.35); }
+.refrain { margin: 0; font-size: 22px; font-style: italic; color: var(--ink); }
+.lede { margin: 0; font-size: 19px; color: var(--muted); }
+h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 36px; line-height: 1; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 18px;
+  font: inherit; font-size: 18px; background: var(--paper); color: #1b1b1b; text-decoration: none;
+  border: 2.5px solid #1b1b1b; border-radius: 10px 14px 9px 13px;
+  box-shadow: 3px 3px 0 rgba(0,0,0,.55); transition: transform .12s, box-shadow .12s;
+}
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 rgba(0,0,0,.55); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(0,0,0,.55); }
+.btn.big { background: var(--lantern); font-size: 20px; }
+.btn svg { flex-shrink: 0; }
+.packet { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.packet .note { color: var(--muted); font-size: 17px; }
+
+.rack { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 28px; }
+.zine { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.cover {
+  display: block; width: 100%; height: auto; aspect-ratio: 260 / 404; object-fit: cover; background: var(--paper);
+  border: 1.5px solid #1b1b1b; box-shadow: 0 0 0 1px rgba(0,0,0,.3), 0 10px 28px rgba(232,180,106,.18), 6px 8px 0 rgba(0,0,0,.35);
+}
+.zine:nth-child(odd) .cover { transform: rotate(-1.2deg); }
+.zine:nth-child(even) .cover { transform: rotate(1deg); }
+.series { margin: 4px 0 0; font-size: 15px; color: var(--muted); letter-spacing: .02em; }
+.zine h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1.05; text-wrap: balance; }
+.zine p.blurb { margin: 0; font-size: 18px; text-wrap: pretty; }
+.zine .actions { margin-top: auto; }
+
+.print { display: flex; flex-direction: column; gap: 14px; max-width: 46rem; }
+.print .note { margin: 0; padding: 14px 18px; border: 2px dashed var(--lantern); border-radius: 8px; background: var(--lantern-soft); font-size: 19px; }
+.print p { margin: 0; }
+
+footer { position: relative; z-index: 1; max-width: 1120px; margin: 56px auto 0; display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 16px; border-top: 2px dashed rgba(185,177,161,.5); padding-top: 18px; }
+footer p { margin: 0; }
+
+@media (max-width: 900px) { .rack { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) {
+  body { font-size: 18px; }
+  .rack { gap: 28px 16px; }
+  .zine h3 { font-size: 24px; }
+  .btn { font-size: 17px; padding: 8px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<div class="fog l" aria-hidden="true"></div>
+<div class="fog r" aria-hidden="true"></div>
+<div class="fog b" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <a class="back" href="../">← back to pocket zines</a>
+    <p class="by">by jerry&nbsp;gay</p>
+    <h1>spirits of the&nbsp;<span class="glow">hollow</span></h1>
+    <p class="refrain">in the hollow, old things have spirits. how you treat them decides which&nbsp;kind.</p>
+    <p class="lede">four zines from one valley. each one prints on both sides of a single sheet: the story on one side, and on the other, something for&nbsp;after.</p>
+    <div class="packet">
+      <a class="btn big" href="../pdfs/spirits-of-the-hollow.pdf" download>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+        get all four (pdf)
+      </a>
+      <span class="note">four sheets, both sides · or one at a time below</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="zines-h">
+    <h2 id="zines-h" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">the four&nbsp;zines</h2>
+    <div class="rack">
+    <article class="zine">
+      <img class="cover" src="../covers/the-twelfth-cronling.png" alt="cover of the twelfth cronling: a line of little star-shaped cronlings carrying flour sacks, with one gap in the line" width="262" height="406">
+      <p class="series">spirits of the hollow&nbsp;· no.&nbsp;1</p>
+      <h3>the&nbsp;twelfth cronling</h3>
+      <p class="blurb">every night, flour arrives for the noodle shop. lately there are eleven sacks, and nobody counts. the cook’s kid waits&nbsp;up.</p>
+      <div class="actions"><a class="btn" href="../pdfs/the-twelfth-cronling.pdf" download>download pdf</a></div>
+    </article>
+    <article class="zine">
+      <img class="cover" src="../covers/the-thing-in-the-millpond.png" alt="cover of the thing in the millpond: a lumpy, murky heap in a pond with sad eyes and junk poking out of it" width="262" height="406">
+      <p class="series">spirits of the hollow&nbsp;· no.&nbsp;2</p>
+      <h3>the thing in the&nbsp;millpond</h3>
+      <p class="blurb">every quick fix in repo town ends up in the millpond, just for now. the pond groans. one new kid rolls up his&nbsp;sleeves.</p>
+      <div class="actions"><a class="btn" href="../pdfs/the-thing-in-the-millpond.pdf" download>download pdf</a></div>
+    </article>
+    <article class="zine">
+      <img class="cover" src="../covers/the-lantern-road.png" alt="cover of the lantern road: a winding line of paper lanterns walking at night, a letter in each one" width="262" height="406">
+      <p class="series">spirits of the hollow&nbsp;· no.&nbsp;3</p>
+      <h3>the lantern&nbsp;road</h3>
+      <p class="blurb">a line of hundred-year-old paper lanterns carries the village’s letters to the far shore. it has never dropped one. it would tell&nbsp;you.</p>
+      <div class="actions"><a class="btn" href="../pdfs/the-lantern-road.pdf" download>download pdf</a></div>
+    </article>
+    <article class="zine">
+      <img class="cover" src="../covers/old-uptime.png" alt="cover of old uptime: a mossy hill with two trees behind an old wooden fence, and a tiny girl at its foot" width="262" height="406">
+      <p class="series">spirits of the hollow&nbsp;· no.&nbsp;4</p>
+      <h3>old&nbsp;uptime</h3>
+      <p class="blurb">a mapmaker follows the river up to an old fence nobody remembers building, the day before the council tears it&nbsp;down.</p>
+      <div class="actions"><a class="btn" href="../pdfs/old-uptime.pdf" download>download pdf</a></div>
+    </article>
+    </div>
+  </section>
+
+  <section class="print" aria-labelledby="print-h">
+    <h2 id="print-h">how to print&nbsp;these</h2>
+    <p class="note">print on both sides of US letter, and flip on the <b>short edge</b>. that’s the one setting that’s different from the other&nbsp;zines.</p>
+    <p>then cut and fold as usual: <a href="../#fold-h">how to fold one</a>. read it first. unfold it&nbsp;after.</p>
+  </section>
+</div>
+<footer>
+  <p>after the brothers grimm, the tsukumogami-ki, japanese folk tales and g.k. chesterton · words and doodles by jerry&nbsp;gay</p>
+</footer>
+</body>
+</html>
