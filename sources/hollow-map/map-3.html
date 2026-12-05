@@ -12,11 +12,11 @@ html,body{margin:0;width:1056px;height:816px;overflow:hidden} svg{display:block}
 const p=document.createElementNS('http://www.w3.org/2000/svg','path');
 p.setAttribute('d',`M${b.x-2} ${y+1} Q${b.x+b.width*0.3} ${y-2} ${b.x+b.width*0.55} ${y} T${b.x+b.width+3} ${y-1}`);
 p.setAttribute('stroke','#4f453c');p.setAttribute('stroke-width','1.6');t.parentNode.insertBefore(p,t.nextSibling);}
-// route prints: hide any that would sit on a word; flag any that land in water off a bridge
+// route prints: mark any that would sit on a word or in water off a bridge (the build drops or fixes them)
 const inF=(el,x,y)=>{const m=el.getScreenCTM().inverse();const q=new DOMPoint(x,y).matrixTransform(m);return el.isPointInFill(q);};
 const words=[...document.querySelectorAll('text')].map(t=>t.getBoundingClientRect());
 for(const g of document.querySelectorAll('g.boot')){const r=g.getBoundingClientRect();
-  if(words.some(w=>r.left<w.right+2&&w.left<r.right+2&&r.top<w.bottom+2&&w.top<r.bottom+2)){g.style.display='none';continue;}
+  if(words.some(w=>r.left<w.right+2&&w.left<r.right+2&&r.top<w.bottom+2&&w.top<r.bottom+2))g.dataset.onword='1';
   const f=g.querySelector('g[transform]').getScreenCTM();   // sample the print's own sole and heel
   const pts=[[0,-38],[-8,-26],[8,-26],[0,-16],[-7,6],[7,6]].map(([x,y])=>{const q=new DOMPoint(x,y).matrixTransform(f);return [q.x,q.y];});
   if(pts.some(([x,y])=>[...document.querySelectorAll('.water')].some(w=>inF(w,x,y))&&![...document.querySelectorAll('.deck')].some(d=>inF(d,x,y))))g.dataset.wet='1';}
