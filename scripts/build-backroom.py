@@ -5,6 +5,8 @@ usage:  python3 scripts/build-backroom.py
 reads the shelves and cards in index.html, plus the hollow's page (hollow/index.html),
 so only zines that are on the public site show up, in the same order;, pulls the 8 pages out of each sheet in sources/, and writes
 backroom/index.html (the catalog) and backroom/<name>.html (one reader per zine).
+the hollow's readers get one more page after p8: the map from the back of the sheet
+(sources/hollow-map/map-N.html), pannable, opening on that zine's "you are here".
 
 nothing on the public site links here, and every page carries a noindex tag. the repo is
 public, though, so this is unlisted, not private. stdlib only; rerun after shipping a zine.
@@ -46,6 +48,7 @@ def shelves():
         h = hollow.read_text()
         shelf = {'name': 'spirits of the hollow',
                  'note': re.search(r'<p class="refrain">(.*?)</p>', h, re.S).group(1).strip(),
+                 'link': ('../hollow/guide.html', 'a reading guide') if (ROOT / 'hollow' / 'guide.html').exists() else None,
                  'zines': []}
         for a in re.finditer(r'<article class="zine">(.*?)</article>', h, re.S):
             a = a.group(1)
@@ -57,8 +60,28 @@ def shelves():
                 'title': re.search(r'<h3>(.*?)</h3>', a, re.S).group(1).strip(),
                 'blurb': re.search(r'<p class="blurb">(.*?)</p>', a, re.S).group(1).strip(),
             })
+            n = re.search(r'no\.(?:&nbsp;|\s)*(\d+)', shelf['zines'][-1]['series']).group(1)
+            if (ROOT / 'sources' / 'hollow-map' / f'map-{n}.html').exists():
+                shelf['zines'][-1]['map'] = n
         out.append(shelf)
     return out
+
+
+def hollow_map(n):
+    """the map from the back of a hollow sheet: its svg (ids prefixed so they can't clash with the sheet's),
+    its script (no. 4 draws the crossings-out once the fonts load), and the point to open on."""
+    src = (ROOT / 'sources' / 'hollow-map' / f'map-{n}.html').read_text()
+    svg = re.search(r'<svg.*</svg>', src, re.S).group(0)
+    svg = re.sub(r'\bid="([^"]+)"', r'id="m-\1"', svg)
+    svg = re.sub(r'url\(#([^)]+)\)', r'url(#m-\1)', svg)
+    svg = re.sub(r'href="#([^"]+)"', r'href="#m-\1"', svg)
+    svg = re.sub(r'<svg width="1056" height="816"', '<svg class="map" role="img" aria-label="the map of the hollow, as far as anyone has walked"', svg, count=1)
+    script = (re.search(r'<script>(.*?)</script>', src, re.S) or [None, ''])[1]
+    script = script.replace("document.body.dataset.ready='1';", '')
+    # open between the "you are here" label and the tip of its arrow
+    m = re.search(r'<path d="M[\d. ]+Q[\d. ]+? ([\d.]+) ([\d.]+)"[^>]*/><path[^>]*/><text class="lbl" x="([\d.]+)" y="([\d.]+)"[^>]*>you are here', src)
+    fx, fy = ((float(m.group(1)) + float(m.group(3)) + 70) / 2, (float(m.group(2)) + float(m.group(4))) / 2) if m else (528, 408)
+    return svg, script, fx / 1056, fy / 816
 
 
 def pages(name):
@@ -157,6 +180,10 @@ body { display: flex; flex-direction: column; height: 100dvh; }
 .end h2 { margin: 0 0 6px; font-family: var(--display); font-weight: 400; font-size: 44px; line-height: 1; }
 .end a { display: block; width: 100%; padding: 12px 16px; border: 2.5px solid var(--line); border-radius: 10px 14px 9px 13px; text-decoration: none; font-size: 18px; box-shadow: 3px 3px 0 var(--line); background: var(--bg); }
 .end a small { display: block; color: var(--muted); font-size: 14px; }
+.slide.mapslide { padding: 8px 0; flex-direction: column; gap: 6px; }
+.mapbox { width: 100%; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: auto; touch-action: pan-x pan-y; scrollbar-width: thin; }
+.mapbox .map { display: block; height: 100%; width: auto; aspect-ratio: 1056 / 816; background: #fbf7ef; }
+.maphint { flex: none; margin: 0; font-size: 15px; color: var(--muted); }
 .nav { flex: none; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 6px 16px max(12px, env(safe-area-inset-bottom)); font-size: 17px; color: var(--muted); }
 .nav button { font: inherit; font-size: 26px; line-height: 1; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
 .nav button:disabled { opacity: .25; cursor: default; }
@@ -178,7 +205,8 @@ def catalog(data):
         shelves_html.append(f"""
   <section class="shelf">
     <h2>{s['name']}</h2>
-    <p class="shelf-note">{s['note']}</p>
+    <p class="shelf-note">{s['note']}</p>{f'''
+    <p class="shelf-note"><a href="{s['link'][0]}">{s['link'][1]}</a></p>''' if s.get('link') else ''}
     <div class="rack">{cards}
     </div>
   </section>""")
@@ -202,6 +230,12 @@ def reader(z, nxt):
     slides = ''.join(f"""
   <section class="slide" role="group" aria-roledescription="page" aria-label="{'cover' if i == 0 else f'page {i + 1} of 8'}"><div class="paper">{p}</div></section>"""
                      for i, p in enumerate(pgs))
+    map_script, focus = '', None
+    if z.get('map'):
+        svg, map_script, fx, fy = hollow_map(z['map'])
+        focus = (fx, fy)
+        slides += f"""
+  <section class="slide mapslide" role="group" aria-roledescription="page" aria-label="the map, from the back of the sheet"><div class="mapbox" id="mapbox">{svg}</div><p class="maphint">the back of the sheet · drag to look&nbsp;around</p></section>"""
     next_link = (f'<a href="{nxt["name"]}.html">next zine<small>{nxt["title"]}</small></a>' if nxt else '')
     end = f"""
   <section class="slide" role="group" aria-label="the end"><div class="end">
@@ -230,7 +264,7 @@ def reader(z, nxt):
 (() => {{
   const track = document.getElementById('track');
   const slides = [...track.children], last = slides.length - 1;
-  const label = i => i === 0 ? 'cover' : i === last ? 'the end' : (i + 1) + ' / 8';
+  const label = i => i === 0 ? 'cover' : i === last ? 'the end' : i === 8 ? 'the map' : (i + 1) + ' / 8';
   const prev = document.getElementById('prev'), next = document.getElementById('next'), count = document.getElementById('count');
   let cur = 0;
   function fit() {{
@@ -254,7 +288,7 @@ def reader(z, nxt):
     t = setTimeout(() => {{ const i = Math.round(track.scrollLeft / track.clientWidth); if (i !== cur) show(i); }}, 60);
   }}, {{ passive: true }});
   track.addEventListener('click', e => {{
-    if (e.target.closest('a') || getSelection().toString()) return;
+    if (e.target.closest('a, .mapbox') || getSelection().toString()) return;
     go(cur + (e.clientX < innerWidth / 3 ? -1 : 1));
   }});
   prev.onclick = () => go(cur - 1);
@@ -266,10 +300,17 @@ def reader(z, nxt):
   }});
   addEventListener('resize', () => {{ fit(); go(cur, false); }});
   fit();
+  const mapbox = document.getElementById('mapbox');
+  if (mapbox) {{
+    // open the map on "you are here", once it has a size
+    const aim = () => {{ const s = mapbox.querySelector('svg'); mapbox.scrollLeft = s.clientWidth * {focus[0] if focus else 0.5:.4f} - mapbox.clientWidth / 2; mapbox.scrollTop = s.clientHeight * {focus[1] if focus else 0.5:.4f} - mapbox.clientHeight / 2; }};
+    aim(); addEventListener('resize', aim);
+  }}
   const m = location.hash.match(/^#p(\\d+)$/);
   go(m ? +m[1] - 1 : 0, false);
 }})();
-</script>
+</script>{f'''
+<script>{map_script}</script>''' if map_script else ''}
 </body>
 </html>
 """

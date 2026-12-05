@@ -88,7 +88,7 @@ the hollow's zines print on both sides: the story sheet on the front, a map of t
 
 - build the pdfs with `python3 .claude/skills/pocket-zine-build/scripts/hollow_pdfs.py`: it writes `pdfs/<name>.pdf` (2 pages each) and `pdfs/spirits-of-the-hollow.pdf` (all four). don't use plain `zine.py pdf` for these four, or the map is lost.
 - they are not on the main shelves and not in `pocket-zines-all.pdf` (that packet is single-sided). they live on their own page, `hollow/index.html`, reached by the tiny painted door at the end of the last shelf and the footer link. a new hollow zine gets a card there, not in `index.html`.
-- the reading room includes them: `scripts/build-backroom.py` reads `hollow/index.html` as one more shelf.
+- the reading room includes them: `scripts/build-backroom.py` reads `hollow/index.html` as one more shelf. each hollow reader gets the map as one more page after p8 (from `sources/hollow-map/map-N.html`, N = the zine's number), pannable and opening on its "you are here"; the shelf links to the reading guide, `hollow/guide.html`.
 
 ## review, then publish
 

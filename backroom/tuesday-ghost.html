@@ -39,6 +39,10 @@ body { display: flex; flex-direction: column; height: 100dvh; }
 .end h2 { margin: 0 0 6px; font-family: var(--display); font-weight: 400; font-size: 44px; line-height: 1; }
 .end a { display: block; width: 100%; padding: 12px 16px; border: 2.5px solid var(--line); border-radius: 10px 14px 9px 13px; text-decoration: none; font-size: 18px; box-shadow: 3px 3px 0 var(--line); background: var(--bg); }
 .end a small { display: block; color: var(--muted); font-size: 14px; }
+.slide.mapslide { padding: 8px 0; flex-direction: column; gap: 6px; }
+.mapbox { width: 100%; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: auto; touch-action: pan-x pan-y; scrollbar-width: thin; }
+.mapbox .map { display: block; height: 100%; width: auto; aspect-ratio: 1056 / 816; background: #fbf7ef; }
+.maphint { flex: none; margin: 0; font-size: 15px; color: var(--muted); }
 .nav { flex: none; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 6px 16px max(12px, env(safe-area-inset-bottom)); font-size: 17px; color: var(--muted); }
 .nav button { font: inherit; font-size: 26px; line-height: 1; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
 .nav button:disabled { opacity: .25; cursor: default; }
@@ -299,7 +303,7 @@ body { display: flex; flex-direction: column; height: 100dvh; }
 (() => {
   const track = document.getElementById('track');
   const slides = [...track.children], last = slides.length - 1;
-  const label = i => i === 0 ? 'cover' : i === last ? 'the end' : (i + 1) + ' / 8';
+  const label = i => i === 0 ? 'cover' : i === last ? 'the end' : i === 8 ? 'the map' : (i + 1) + ' / 8';
   const prev = document.getElementById('prev'), next = document.getElementById('next'), count = document.getElementById('count');
   let cur = 0;
   function fit() {
@@ -323,7 +327,7 @@ body { display: flex; flex-direction: column; height: 100dvh; }
     t = setTimeout(() => { const i = Math.round(track.scrollLeft / track.clientWidth); if (i !== cur) show(i); }, 60);
   }, { passive: true });
   track.addEventListener('click', e => {
-    if (e.target.closest('a') || getSelection().toString()) return;
+    if (e.target.closest('a, .mapbox') || getSelection().toString()) return;
     go(cur + (e.clientX < innerWidth / 3 ? -1 : 1));
   });
   prev.onclick = () => go(cur - 1);
@@ -335,6 +339,12 @@ body { display: flex; flex-direction: column; height: 100dvh; }
   });
   addEventListener('resize', () => { fit(); go(cur, false); });
   fit();
+  const mapbox = document.getElementById('mapbox');
+  if (mapbox) {
+    // open the map on "you are here", once it has a size
+    const aim = () => { const s = mapbox.querySelector('svg'); mapbox.scrollLeft = s.clientWidth * 0.5000 - mapbox.clientWidth / 2; mapbox.scrollTop = s.clientHeight * 0.5000 - mapbox.clientHeight / 2; };
+    aim(); addEventListener('resize', aim);
+  }
   const m = location.hash.match(/^#p(\d+)$/);
   go(m ? +m[1] - 1 : 0, false);
 })();
